@@ -1,0 +1,150 @@
+.serviceProcess {
+  padding: 100px 8%;
+  background: linear-gradient(
+    160deg,
+    #020617,
+    #0f172a
+  );
+  color: #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle glow accents */
+.serviceProcess::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.35),
+    transparent 70%
+  );
+  filter: blur(90px);
+}
+
+.serviceProcess::after {
+  content: "";
+  position: absolute;
+  bottom: -120px;
+  left: -120px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.35),
+    transparent 70%
+  );
+  filter: blur(90px);
+}
+
+/* TITLE */
+.serviceProcess h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GRID */
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* CARD */
+.processCard {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.03)
+  );
+  backdrop-filter: blur(12px);
+  padding: 34px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* hover */
+.processCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 55px rgba(99, 102, 241, 0.45);
+}
+
+/* STEP */
+.processCard span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 6px;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CARD TITLE */
+.processCard h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 10px 0;
+  color: #f8fafc;
+}
+
+/* CARD TEXT */
+.processCard p {
+  font-size: 14px;
+  color: #c7d2fe;
+  line-height: 1.8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .processGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .serviceProcess h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .serviceProcess {
+    padding: 70px 5%;
+  }
+
+  .serviceProcess h2 {
+    font-size: 30px;
+  }
+
+  .processGrid {
+    grid-template-columns: 1fr;
+  }
+}

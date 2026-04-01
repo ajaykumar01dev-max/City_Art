@@ -1,0 +1,55 @@
+.aboutStats {
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #f1f5ff
+  );
+}
+
+/* STAT */
+.stat h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 6px;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #475569;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .aboutStats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 70px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutStats {
+    grid-template-columns: 1fr;
+    padding: 60px 5%;
+  }
+
+  .stat h2 {
+    font-size: 36px;
+  }
+}

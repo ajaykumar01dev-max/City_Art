@@ -1,0 +1,160 @@
+/* ===== PROJECT PREVIEW SECTION ===== */
+.projectPreview {
+  padding: 100px 8%;
+  background: linear-gradient(180deg, #0f172a, #1e1b4b);
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease;
+}
+
+.projectPreview.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== HEADER ===== */
+.projectHeader {
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+
+.projectHeader h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 12px;
+
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.projectHeader p {
+  font-size: 15px;
+  color: #c7d2fe;
+  line-height: 1.8;
+}
+
+/* ===== GRID ===== */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ===== CARD ===== */
+.projectCard {
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 40px 80px rgba(168, 85, 247, 0.6);
+}
+
+/* ===== IMAGE WRAPPER (IMPORTANT FOR next/image) ===== */
+.projectImage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+/* Next.js Image */
+.projectImage img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.projectCard:hover .projectImage img {
+  transform: scale(1.1);
+}
+
+/* ===== OVERLAY ===== */
+.projectOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.92),
+    rgba(88, 28, 135, 0.55),
+    rgba(0, 0, 0, 0.05)
+  );
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
+  color: #fff;
+
+  pointer-events: none;
+}
+
+.projectOverlay span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #67e8f9;
+  margin-bottom: 6px;
+}
+
+.projectOverlay h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+/* ===== FOOTER CTA ===== */
+.projectFooter {
+  margin-top: 60px;
+}
+
+.projectBtn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
+}
+
+.projectBtn:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 0 55px rgba(236, 72, 153, 0.95);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .projectGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .projectPreview {
+    padding: 70px 5%;
+  }
+
+  .projectHeader h2 {
+    font-size: 34px;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectImage {
+    height: 300px;
+  }
+}

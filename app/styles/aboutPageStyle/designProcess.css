@@ -1,0 +1,143 @@
+.designProcess {
+  padding: 100px 8%;
+  background: linear-gradient(
+    180deg,
+    #f8fafc,
+    #eef2ff
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft background glow */
+.designProcess::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.25),
+    transparent 70%
+  );
+  filter: blur(90px);
+}
+
+/* TITLE */
+.designProcess h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* STEPS GRID */
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px;
+  position: relative;
+  z-index: 1;
+}
+
+/* STEP CARD */
+.processStep {
+  padding: 36px 30px;
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.75)
+  );
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 20px 40px rgba(99, 102, 241, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.processStep:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 32px 65px rgba(99, 102, 241, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* STEP NUMBER */
+.processStep span {
+  font-size: 26px;
+  font-weight: 900;
+  display: inline-block;
+  margin-bottom: 8px;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* STEP TEXT */
+.processStep p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .processSteps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .designProcess {
+    padding: 80px 6%;
+  }
+
+  .processSteps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .designProcess h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .designProcess {
+    padding: 60px 5%;
+  }
+
+  .designProcess h2 {
+    font-size: 30px;
+    margin-bottom: 36px;
+  }
+
+  .processSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .processStep {
+    padding: 28px;
+  }
+}

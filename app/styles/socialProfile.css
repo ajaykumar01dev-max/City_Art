@@ -1,0 +1,67 @@
+/* ===== SOCIAL BAR ===== */
+.socialMediaView {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 27, 75, 0.95)
+    );
+    backdrop-filter: blur(14px);
+
+    border-top-right-radius: 45px;
+    border-bottom-right-radius: 45px;
+
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.45);
+    z-index: 999;
+}
+
+/* ===== ICON LINK ===== */
+.socialIcon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+
+    transition: all 0.35s ease;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.75);
+}
+
+/* ===== ICON IMAGE ===== */
+.socialIcon img {
+    object-fit: contain;
+    filter: brightness(1) invert(0);
+    transition: transform 0.3s ease;
+    background-color: white;
+    border-radius: 70%;
+}
+
+/* ===== HOVER EFFECT ===== */
+.socialIcon:hover {
+    transform: scale(1.15) rotate(6deg);
+    box-shadow: 0 0 35px rgba(236, 72, 153, 1);
+}
+
+.socialIcon:hover img {
+    transform: scale(1.15);
+}
+
+/* ===== MOBILE HIDE (OPTIONAL) ===== */
+@media (max-width: 768px) {
+    .socialMediaView {
+        display: none;
+    }
+}

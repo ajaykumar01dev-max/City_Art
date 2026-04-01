@@ -1,0 +1,100 @@
+.branches {
+  padding: 100px 8%;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+}
+
+/* ===== TITLE ===== */
+
+.branches h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 44px;
+  text-align: center;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== GRID ===== */
+
+.branchGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+}
+
+/* reuse officeCard styles but enhance interaction */
+.branchGrid .officeCard {
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle gradient glow */
+.branchGrid .officeCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 211, 238, 0.35),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.branchGrid .officeCard:hover::after {
+  opacity: 1;
+}
+
+/* ===== LOCATION LABEL ===== */
+
+.branchGrid .officeCard span {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 7px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #22d3ee
+  );
+  color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1024px) {
+  .branchGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .branches h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .branchGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .branches {
+    padding: 80px 6%;
+  }
+
+  .branches h2 {
+    font-size: 28px;
+  }
+}

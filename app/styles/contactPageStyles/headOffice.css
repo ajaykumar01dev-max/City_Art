@@ -1,0 +1,129 @@
+.headOffice {
+  padding: 100px 8%;
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+.headOffice h2 {
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 44px;
+  text-align: center;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #22d3ee,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== OFFICE CARD ===== */
+
+.officeCard {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 
+    0 18px 40px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  transition: all 0.35s ease;
+}
+
+.officeCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== MAIN OFFICE (HIGHLIGHT) ===== */
+
+.mainOffice {
+  background: linear-gradient(
+    160deg,
+    #020617,
+    #0f172a
+  );
+  color: #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.mainOffice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(99, 102, 241, 0.35),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ===== CONTENT ===== */
+
+.officeCard h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.officeCard p {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+.officeCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.officeCard ul li {
+  font-size: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.9;
+}
+
+/* dot icon */
+.officeCard ul li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #22d3ee
+  );
+  flex-shrink: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .headOffice {
+    padding: 80px 6%;
+  }
+
+  .headOffice h2 {
+    font-size: 34px;
+  }
+
+  .officeCard {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headOffice h2 {
+    font-size: 28px;
+  }
+}

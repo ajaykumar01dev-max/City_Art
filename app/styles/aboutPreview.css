@@ -1,0 +1,191 @@
+/* ===== ABOUT PREVIEW SECTION ===== */
+.aboutPreview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 100px 8%;
+    background: linear-gradient(180deg, #0f172a, #1e1b4b);
+    align-items: center;
+}
+
+/* ===== LEFT VISUAL AREA ===== */
+.aboutPreview-visuals {
+    position: relative;
+    height: 420px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Image styling (Next.js Image compatible) */
+.aboutPreview-visuals img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 35px 70px rgba(168, 85, 247, 0.45);
+    z-index: 2;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover interaction */
+.aboutPreview-visuals:hover img {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 50px 90px rgba(236, 72, 153, 0.65);
+}
+
+/* Decorative accent background */
+.visualAccent {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    background: linear-gradient(135deg,
+            rgba(34, 211, 238, 0.25),
+            rgba(168, 85, 247, 0.18),
+            rgba(236, 72, 153, 0.18));
+    border-radius: 32px;
+    top: 22px;
+    left: -22px;
+    z-index: 1;
+    filter: blur(1px);
+}
+
+/* Subtle texture overlay */
+.visualAccent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: radial-gradient(#ffffff 1px, transparent 1px);
+    background-size: 14px 14px;
+    opacity: 0.05;
+}
+
+/* ===== RIGHT TEXT AREA ===== */
+.aboutPreview-text h1 {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlightText {
+    font-size: 18px;
+    font-weight: 600;
+    color: #c7d2fe;
+    margin-bottom: 16px;
+}
+
+.aboutPreview-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #e0e7ff;
+    margin-bottom: 14px;
+}
+
+/* ===== STATS SECTION ===== */
+.aboutStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 36px 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.statItem {
+    text-align: left;
+}
+
+.statItem h2 {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #22d3ee, #a855f7);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+
+.statItem span {
+    font-size: 13px;
+    color: #94a3b8;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+/* ===== CTA BUTTON ===== */
+.aboutCta {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+    color: #fff;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    transition: all 0.35s ease;
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
+}
+
+.aboutCta:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 0 55px rgba(236, 72, 153, 0.95);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .aboutPreview {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 80px 6%;
+    }
+
+    .aboutPreview-visuals {
+        height: 360px;
+    }
+
+    .visualAccent {
+        top: 16px;
+        left: -12px;
+    }
+
+    .aboutStats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .aboutPreview {
+        padding: 60px 5%;
+    }
+
+    .aboutPreview-text h1 {
+        font-size: 34px;
+    }
+
+    .highlightText {
+        font-size: 16px;
+    }
+
+    .aboutPreview-visuals {
+        height: 300px;
+    }
+
+    .aboutPreview-visuals img {
+        width: 100%;
+    }
+
+    .aboutStats {
+        gap: 18px;
+    }
+
+    .statItem h2 {
+        font-size: 26px;
+    }
+}

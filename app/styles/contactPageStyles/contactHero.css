@@ -1,0 +1,98 @@
+.contactHero {
+  padding: 150px 8% 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    160deg,
+    #020617,
+    #0f172a
+  );
+  color: #e5e7eb;
+}
+
+/* glow accents */
+.contactHero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.45),
+    transparent 70%
+  );
+  filter: blur(90px);
+}
+
+.contactHero::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -140px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.45),
+    transparent 70%
+  );
+  filter: blur(90px);
+}
+
+/* CONTENT */
+.contactHero h1 {
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #ec4899
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contactHero p {
+  max-width: 620px;
+  margin: auto;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #c7d2fe;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .contactHero {
+    padding: 120px 6% 70px;
+  }
+
+  .contactHero h1 {
+    font-size: 42px;
+  }
+
+  .contactHero p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactHero {
+    padding: 100px 5% 60px;
+  }
+
+  .contactHero h1 {
+    font-size: 34px;
+  }
+}
